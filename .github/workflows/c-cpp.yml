@@ -1,0 +1,31 @@
+name: C/C++ CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Compile C Programs
+      run: |
+        gcc -o "Program 1" "Program 1 E=mgh.c"
+        gcc -o "Program 2" "Program 2 Rate convertion.c"
+        gcc -o "Program 3" "Program 3 Case.c"
+        gcc -o "Program 4 Cos" "Program 4 Taylor Series Cos(x).c"
+        gcc -o "Program 4 Sin" "Program 4 Taylor Series Sin(x).c"
+        gcc -o "Program 5" "Program 5 Matrix Multiplication.c"
+        gcc -o "Program 6" "Program 6 Bubble Sort.c"
+        gcc -o "Program 7" "Program 7 Chemical Equation.c"
+        gcc -o "Program 8" "Program 8 String operation.c"
+        gcc -o "Program 9" "Program 9 Marks.c"
+        gcc -o "Program 10" "Program 10 Standard Deviation.c"
+    
+    - name: Verify Executables
+      run: ls -la Program* 2>/dev/null || echo "Build completed"
